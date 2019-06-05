@@ -78,3 +78,162 @@ dispatch_queue_t queue1 = dispatch_queue_create("dispatchGroupMethod1.queue1", D
 2019-06-05 11:35:24.451793+0800 GCD[7626:86765] 任务2-同步任务执行-:2
 2019-06-05 11:35:24.451990+0800 GCD[7626:86765] Method1-全部任务执行完成
 ````
+
+#### 第二种：异步任务时
+````
+dispatch_queue_t queue1 = dispatch_queue_create("dispatchGroupMethod1.queue1", DISPATCH_QUEUE_CONCURRENT);
+    dispatch_group_t group1 = dispatch_group_create();
+    
+    dispatch_group_async(group1, queue1, ^{
+        dispatch_async(queue1, ^{
+            for (NSInteger i =0; i<3; i++) {
+                sleep(1);
+                NSLog(@"%@-异步任务执行-:%ld",@"任务1",(long)i);
+
+            }
+        });
+    });
+    
+    
+    dispatch_group_async(group1, queue1, ^{
+        dispatch_async(queue1, ^{
+            for (NSInteger i =0; i<3; i++) {
+                sleep(1);
+                NSLog(@"%@-异步任务执行-:%ld",@"任务2",(long)i);
+                
+            }
+        });
+    });
+    
+//    //等待上面的任务全部完成后，会往下继续执行 （会阻塞当前线程）
+//    dispatch_group_wait(group1, DISPATCH_TIME_FOREVER);
+    
+    //等待上面的任务全部完成后，会收到通知执行block中的代码 （不会阻塞线程）
+    dispatch_group_notify(group1, queue1, ^{
+        NSLog(@"Method1-全部任务执行完成");
+    });
+````
+
+异步任务运行结果:
+````
+2017-04-22 14:12:28.889 MyTestWorkProduct[27424:147249] Method1-全部任务执行完成
+2017-04-22 14:12:29.893 MyTestWorkProduct[27424:147231] 任务2-异步任务执行-:0
+2017-04-22 14:12:29.893 MyTestWorkProduct[27424:146850] 任务1-异步任务执行-:0
+2017-04-22 14:12:30.896 MyTestWorkProduct[27424:147231] 任务2-异步任务执行-:1
+2017-04-22 14:12:30.896 MyTestWorkProduct[27424:146850] 任务1-异步任务执行-:1
+2017-04-22 14:12:31.901 MyTestWorkProduct[27424:147231] 任务2-异步任务执行-:2
+2017-04-22 14:12:31.901 MyTestWorkProduct[27424:146850] 任务1-异步任务执行-:2
+````
+
+## 结论：dispatch_group_async(group, queue, block) 和 dispatch_group_notify(group1, queue1, block) 组合在执行同步任务时正常，在执行异步任务时不正常。
+
+### 其二
+````
+dispatch_group_enter(group);
+
+dispatch_group_leave(group);
+
+dispatch_group_notify(group1, queue1,block);
+````
+
+在这种组合下，根据任务是同步、异步又分为两种，这两种组合的执行代码与运行结果如下：
+
+#### 第一种：同步任务时
+````
+dispatch_queue_t queue2 = dispatch_queue_create("dispatchGroupMethod2.queue2", DISPATCH_QUEUE_CONCURRENT);
+    dispatch_group_t group2 = dispatch_group_create();
+    
+
+    dispatch_group_enter(group2);
+    dispatch_sync(queue2, ^{
+        for (NSInteger i =0; i<3; i++) {
+            sleep(1);
+            NSLog(@"%@-同步任务执行-:%ld",@"任务1",(long)i);
+            
+        }
+        dispatch_group_leave(group2);
+    });
+    
+
+    
+    dispatch_group_enter(group2);
+    dispatch_sync(queue2, ^{
+        for (NSInteger i =0; i<3; i++) {
+            sleep(1);
+            NSLog(@"%@-同步任务执行-:%ld",@"任务2",(long)i);
+            
+        }
+        dispatch_group_leave(group2);
+    });
+    
+//    //等待上面的任务全部完成后，会往下继续执行 （会阻塞当前线程）
+//    dispatch_group_wait(group2, DISPATCH_TIME_FOREVER);
+    
+    //等待上面的任务全部完成后，会收到通知执行block中的代码 （不会阻塞线程）
+    dispatch_group_notify(group2, queue2, ^{
+        NSLog(@"Method2-全部任务执行完成");
+    });
+````
+
+同步任务执行结果：
+````
+2019-06-05 11:40:07.990391+0800 GCD[7682:89300] 任务1-同步任务执行-:0
+2019-06-05 11:40:08.990804+0800 GCD[7682:89300] 任务1-同步任务执行-:1
+2019-06-05 11:40:09.992329+0800 GCD[7682:89300] 任务1-同步任务执行-:2
+2019-06-05 11:40:10.993901+0800 GCD[7682:89300] 任务2-同步任务执行-:0
+2019-06-05 11:40:11.994822+0800 GCD[7682:89300] 任务2-同步任务执行-:1
+2019-06-05 11:40:12.995187+0800 GCD[7682:89300] 任务2-同步任务执行-:2
+2019-06-05 11:40:12.995467+0800 GCD[7682:89367] Method2-全部任务执行完成
+
+````
+
+#### 第二种：异步任务时
+````
+dispatch_queue_t queue2 = dispatch_queue_create("dispatchGroupMethod2.queue2", DISPATCH_QUEUE_CONCURRENT);
+    dispatch_group_t group2 = dispatch_group_create();
+    
+
+    dispatch_group_enter(group2);
+    dispatch_async(queue2, ^{
+        for (NSInteger i =0; i<3; i++) {
+            sleep(1);
+            NSLog(@"%@-异步任务执行-:%ld",@"任务1",(long)i);
+            
+        }
+        dispatch_group_leave(group2);
+    });
+    
+
+    
+    dispatch_group_enter(group2);
+    dispatch_async(queue2, ^{
+        for (NSInteger i =0; i<3; i++) {
+            sleep(1);
+            NSLog(@"%@-异步任务执行-:%ld",@"任务2",(long)i);
+            
+        }
+        dispatch_group_leave(group2);
+    });
+    
+//    //等待上面的任务全部完成后，会往下继续执行 （会阻塞当前线程）
+//    dispatch_group_wait(group2, DISPATCH_TIME_FOREVER);
+    
+    //等待上面的任务全部完成后，会收到通知执行block中的代码 （不会阻塞线程）
+    dispatch_group_notify(group2, queue2, ^{
+        NSLog(@"Method2-全部任务执行完成");
+    });
+````
+异步任务执行结果：
+````
+2019-06-05 11:41:05.913442+0800 GCD[7700:90115] 任务2-异步任务执行-:0
+2019-06-05 11:41:05.913440+0800 GCD[7700:90114] 任务1-异步任务执行-:0
+2019-06-05 11:41:06.914930+0800 GCD[7700:90114] 任务1-异步任务执行-:1
+2019-06-05 11:41:06.914931+0800 GCD[7700:90115] 任务2-异步任务执行-:1
+2019-06-05 11:41:07.919852+0800 GCD[7700:90115] 任务2-异步任务执行-:2
+2019-06-05 11:41:07.919852+0800 GCD[7700:90114] 任务1-异步任务执行-:2
+2019-06-05 11:41:07.920308+0800 GCD[7700:90114] Method2-全部任务执行完成
+
+````
+
+## 结论：
+dispatch_group_enter(group)、dispatch_group_leave(group) 和  dispatch_group_notify(group1, queue1,block) 组合在执行同步任务时正常，在执行异步任务时正常。
