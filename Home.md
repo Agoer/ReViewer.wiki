@@ -5,3 +5,4 @@ Welcome to the ReViewer wiki!
 3. [dispatch_group_enter/Leave](https://github.com/Agoer/ReViewer/wiki/dispatch_group_t)
 4. [dispatch_barrier_async](https://github.com/Agoer/ReViewer/wiki/dispatch_barrier_async)
 5. [dispatch_semaphore](https://github.com/Agoer/ReViewer/wiki/dispatch_semaphore)
+6. [Block 的 WeakSelf 与 StrongSelf]()
