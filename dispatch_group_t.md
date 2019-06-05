@@ -125,7 +125,8 @@ dispatch_queue_t queue1 = dispatch_queue_create("dispatchGroupMethod1.queue1", D
 2017-04-22 14:12:31.901 MyTestWorkProduct[27424:146850] 任务1-异步任务执行-:2
 ````
 
-## 结论：dispatch_group_async(group, queue, block) 和 dispatch_group_notify(group1, queue1, block) 组合在执行同步任务时正常，在执行异步任务时不正常。
+## 结论：
+### dispatch_group_async(group, queue, block) 和 dispatch_group_notify(group1, queue1, block) 组合在执行同步任务时正常，在执行异步任务时不正常。
 
 ### 其二
 ````
@@ -236,4 +237,4 @@ dispatch_queue_t queue2 = dispatch_queue_create("dispatchGroupMethod2.queue2", D
 ````
 
 ## 结论：
-dispatch_group_enter(group)、dispatch_group_leave(group) 和  dispatch_group_notify(group1, queue1,block) 组合在执行同步任务时正常，在执行异步任务时正常。
+### dispatch_group_enter(group)、dispatch_group_leave(group) 和  dispatch_group_notify(group1, queue1,block) 组合在执行同步任务时正常，在执行异步任务时正常。
