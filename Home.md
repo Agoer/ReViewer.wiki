@@ -11,3 +11,4 @@ Welcome to the ReViewer wiki!
 9. [Socket 长连接](https://github.com/Agoer/ReViewer/wiki/Socket-%E9%95%BF%E9%93%BE%E6%8E%A5)
 10. [Swift weak 与 unowner 的区别与联系](https://github.com/Agoer/ReViewer/wiki/Weak&unowner)
 11. [4 >> 2 | 0x01](https://github.com/Agoer/ReViewer/wiki/4----2-%7C-0x01)
+12. [opengles 三角形的绘制方式](https://github.com/Agoer/ReViewer/wiki/GL_TRIANGLES%E3%80%81GL_TRIANGLE_STRIP%E5%92%8CGL_TRIANGLE_FAN)
