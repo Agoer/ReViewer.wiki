@@ -12,3 +12,4 @@ Welcome to the ReViewer wiki!
 10. [Swift weak 与 unowner 的区别与联系](https://github.com/Agoer/ReViewer/wiki/Weak&unowner)
 11. [4 >> 2 | 0x01](https://github.com/Agoer/ReViewer/wiki/4----2-%7C-0x01)
 12. [opengles 三角形的绘制方式](https://github.com/Agoer/ReViewer/wiki/GL_TRIANGLES%E3%80%81GL_TRIANGLE_STRIP%E5%92%8CGL_TRIANGLE_FAN)
+13. [HTTP&HTTPS](https://github.com/Agoer/ReViewer/wiki/Http&Https)
