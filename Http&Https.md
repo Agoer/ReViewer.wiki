@@ -40,5 +40,6 @@ TLS/SSL 的功能实现主要依赖于三类基本算法：散列函数 Hash、�
 　   （4）SSL证书通常需要绑定IP，不能在同一IP上绑定多个域名，IPv4资源不可能支撑这个消耗。
 
 
-### 4.Client 与 Server 的三次握手。
+### 5.Client 与 Server 的三次握手。
 ![](https://pic002.cnblogs.com/images/2012/339704/2012071410212142.gif)
+
